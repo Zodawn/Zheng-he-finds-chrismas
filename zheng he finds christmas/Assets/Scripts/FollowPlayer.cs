@@ -4,7 +4,7 @@ public class FollowPlayer : MonoBehaviour
 {
     public GameObject Player;
 
-    private Vector3 offset = new Vector3(0,4,-10)
+    private Vector3 offset = new Vector3(0,4,-10);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,11 +14,11 @@ public class FollowPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-         if (player == null)
+         if (Player == null)
         {
             return;
         }
 
-        transform.position = player.transform.position + offset;
+        transform.position = Player.transform.position + offset;
     }
 }
