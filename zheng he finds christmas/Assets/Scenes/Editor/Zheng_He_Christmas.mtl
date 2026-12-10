@@ -1,0 +1,36 @@
+newmtl robe_red
+Ka 0.15 0.15 0.15
+Kd 0.52 0.025 0.035
+Ks 0.2 0.2 0.2
+Ns 24
+
+newmtl gold
+Ka 0.15 0.15 0.15
+Kd 0.92 0.58 0.12
+Ks 0.2 0.2 0.2
+Ns 24
+
+newmtl fur_white
+Ka 0.15 0.15 0.15
+Kd 0.92 0.88 0.78
+Ks 0.2 0.2 0.2
+Ns 24
+
+newmtl black
+Ka 0.15 0.15 0.15
+Kd 0.025 0.02 0.025
+Ks 0.2 0.2 0.2
+Ns 24
+
+newmtl skin
+Ka 0.15 0.15 0.15
+Kd 0.72 0.43 0.29
+Ks 0.2 0.2 0.2
+Ns 24
+
+newmtl parchment
+Ka 0.15 0.15 0.15
+Kd 0.72 0.57 0.34
+Ks 0.2 0.2 0.2
+Ns 24
+
