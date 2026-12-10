@@ -1,0 +1,49 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody))]
+public class PlayerController : MonoBehaviour
+{
+    public float speed = 5f;
+    public float rotationSpeed = 5f;
+    public Vector2 moveInput;
+
+    private Rigidbody playerRigidbody;
+
+    void Awake()
+    {
+        playerRigidbody = GetComponent<Rigidbody>();
+    }
+
+    void Update()
+    {
+        moveInput = Vector2.zero;
+        var keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            if (keyboard.wKey.isPressed) moveInput.y += 1f;
+            if (keyboard.sKey.isPressed) moveInput.y -= 1f;
+            if (keyboard.dKey.isPressed) moveInput.x += 1f;
+            if (keyboard.aKey.isPressed) moveInput.x -= 1f;
+        }
+
+        moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+
+        var mouse = Mouse.current;
+        if (mouse != null)
+        {
+            float turn = mouse.delta.ReadValue().x;
+            playerRigidbody.MoveRotation(
+                playerRigidbody.rotation *
+                Quaternion.Euler(0f, turn * rotationSpeed * Time.deltaTime, 0f));
+        }
+    }
+
+    void FixedUpdate()
+    {
+        Vector3 movement = transform.TransformDirection(
+            new Vector3(moveInput.x, 0f, moveInput.y) * speed);
+        movement.y = playerRigidbody.linearVelocity.y;
+        playerRigidbody.linearVelocity = movement;
+    }
+}
