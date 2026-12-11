@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     public Vector2 moveInput;
 
     private Rigidbody playerRigidbody;
+    public bool hasPowerup = false;
 
     void Awake()
     {
@@ -46,4 +47,13 @@ public class PlayerController : MonoBehaviour
         movement.y = playerRigidbody.linearVelocity.y;
         playerRigidbody.linearVelocity = movement;
     }
+        private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Powerup"))
+        {
+            hasPowerup = true;
+            Destroy(other.gameObject);
+        }
+    }
+
 }
