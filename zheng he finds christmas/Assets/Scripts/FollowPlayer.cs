@@ -3,6 +3,8 @@ using UnityEngine;
 public class FollowPlayer : MonoBehaviour
 {
     public GameObject Player;
+    private InputSystem_Actions controls;
+            public float rotationSpeed =150f;
 
     private Vector3 offset = new Vector3(0,4,-10);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -20,5 +22,6 @@ public class FollowPlayer : MonoBehaviour
         }
 
         transform.position = Player.transform.position + offset;
+        transform.rotation = Quaternion.Slerp(transform.rotation, Player.transform.rotation, rotationSpeed * Time.deltaTime);
     }
 }
