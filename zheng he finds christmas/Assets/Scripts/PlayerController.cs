@@ -14,6 +14,9 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         playerRigidbody = GetComponent<Rigidbody>();
+        playerRigidbody.constraints =
+            RigidbodyConstraints.FreezeRotationX |
+            RigidbodyConstraints.FreezeRotationZ;
     }
 
     void Update()
