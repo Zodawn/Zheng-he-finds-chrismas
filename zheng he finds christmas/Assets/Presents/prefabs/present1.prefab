@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6569558}
   - component: {fileID: 5407566}
   - component: {fileID: 207491481160586587}
+  - component: {fileID: 6213447412670525521}
   m_Layer: 0
   m_Name: present1
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.116670705, z: 0, w: 0.9931707}
   m_LocalPosition: {x: 0.8999028, y: -0.382, z: -4.92}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalScale: {x: 200, y: 200, z: 200}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -69,7 +70,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 929c035f9ddf0492ebe204b136324fca, type: 2}
+  - {fileID: 2100000, guid: a0c65f57f01e200499eeae4faf438858, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -153,3 +154,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40dad8b201da43043bce0be96888bc51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
+--- !u!114 &6213447412670525521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d41f86660c7ec26469c7870eea8208cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomSpawn
+  prefab: {fileID: 0}
+  spawnInterval: 1
+  spawnAreaSize: {x: 20, y: 20}
