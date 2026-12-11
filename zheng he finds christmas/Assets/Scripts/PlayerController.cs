@@ -22,10 +22,10 @@ public class PlayerController : MonoBehaviour
         var keyboard = Keyboard.current;
         if (keyboard != null)
         {
-            if (keyboard.wKey.isPressed) moveInput.y += 1f;
-            if (keyboard.sKey.isPressed) moveInput.y -= 1f;
-            if (keyboard.dKey.isPressed) moveInput.x += 1f;
-            if (keyboard.aKey.isPressed) moveInput.x -= 1f;
+            if (keyboard.upArrowKey.isPressed) moveInput.y += 1f;
+            if (keyboard.downArrowKey.isPressed) moveInput.y -= 1f;
+            if (keyboard.rightArrowKey.isPressed) moveInput.x += 1f;
+            if (keyboard.leftArrowKey.isPressed) moveInput.x -= 1f;
         }
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
