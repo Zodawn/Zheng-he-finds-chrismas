@@ -33,14 +33,6 @@ public class PlayerController : MonoBehaviour
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
 
-        var mouse = Mouse.current;
-        if (mouse != null)
-        {
-            float turn = mouse.delta.ReadValue().x;
-            playerRigidbody.MoveRotation(
-                playerRigidbody.rotation *
-                Quaternion.Euler(0f, turn * rotationSpeed * Time.deltaTime, 0f));
-        }
     }
 
     void FixedUpdate()
