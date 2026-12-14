@@ -1,0 +1,54 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody))]
+public class PlayerController : MonoBehaviour
+{
+    public float speed = 5f;
+    public float rotationSpeed = 5f;
+    public Vector2 moveInput;
+
+    private Rigidbody playerRigidbody;
+    public bool hasPowerup = false;
+
+    void Awake()
+    {
+        playerRigidbody = GetComponent<Rigidbody>();
+        playerRigidbody.constraints =
+            RigidbodyConstraints.FreezeRotationX |
+            RigidbodyConstraints.FreezeRotationZ;
+    }
+
+    void Update()
+    {
+        moveInput = Vector2.zero;
+        var keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            if (keyboard.upArrowKey.isPressed) moveInput.y += 1f;
+            if (keyboard.downArrowKey.isPressed) moveInput.y -= 1f;
+            if (keyboard.rightArrowKey.isPressed) moveInput.x += 1f;
+            if (keyboard.leftArrowKey.isPressed) moveInput.x -= 1f;
+        }
+
+        moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+
+    }
+
+    void FixedUpdate()
+    {
+        Vector3 movement = transform.TransformDirection(
+            new Vector3(moveInput.x, 0f, moveInput.y) * speed);
+        movement.y = playerRigidbody.linearVelocity.y;
+        playerRigidbody.linearVelocity = movement;
+    }
+        private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Powerup"))
+        {
+            hasPowerup = true;
+            Destroy(other.gameObject);
+        }
+    }
+
+}
