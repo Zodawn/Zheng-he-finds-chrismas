@@ -716,32 +716,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6213447412670525521, guid: fe1bac696975c4932b5f99db90ec1396, type: 3}
-      propertyPath: prefab
-      value: 
-      objectReference: {fileID: 2026833304}
-    - target: {fileID: 6213447412670525521, guid: fe1bac696975c4932b5f99db90ec1396, type: 3}
-      propertyPath: spawnInterval
-      value: 800
-      objectReference: {fileID: 0}
-    - target: {fileID: 6213447412670525521, guid: fe1bac696975c4932b5f99db90ec1396, type: 3}
-      propertyPath: spawnAreaSize.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6213447412670525521, guid: fe1bac696975c4932b5f99db90ec1396, type: 3}
-      propertyPath: spawnAreaSize.y
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe1bac696975c4932b5f99db90ec1396, type: 3}
---- !u!1 &2026833304 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 176482, guid: fe1bac696975c4932b5f99db90ec1396, type: 3}
-  m_PrefabInstance: {fileID: 2026833303}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
