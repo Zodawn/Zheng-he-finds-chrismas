@@ -4,49 +4,37 @@ using UnityEngine;
 public class RandomSpawn : MonoBehaviour
 {
     [SerializeField] private GameObject prefab;
-    [SerializeField] private float spawnInterval = 1f;
-    [SerializeField] private Vector2 spawnAreaSize = new Vector2(20f, 20f);
+    [SerializeField] private Vector2 localXBounds = new Vector2(-10f, 10f);
 
     private const int MaxInstances = 5;
     private readonly List<GameObject> spawnedObjects = new List<GameObject>();
-    private float spawnTimer;
 
-    void Start()
+    private void Start()
     {
         if (prefab == null)
         {
             Debug.LogError("RandomSpawn requires a prefab to be assigned.", this);
             enabled = false;
-            return;
         }
-
-        SpawnPrefab();
     }
 
-    void Update()
+    private void Update()
     {
         spawnedObjects.RemoveAll(item => item == null);
-        if (spawnedObjects.Count >= MaxInstances)
+        if (Input.GetKeyDown(KeyCode.Space) && spawnedObjects.Count < MaxInstances)
         {
-            return;
-        }
-
-        spawnTimer += Time.deltaTime;
-        if (spawnTimer >= Mathf.Max(0.01f, spawnInterval))
-        {
-            spawnTimer = 0f;
             SpawnPrefab();
         }
     }
 
     private void SpawnPrefab()
     {
-        float halfWidth = Mathf.Abs(spawnAreaSize.x) * 0.5f;
-        float halfDepth = Mathf.Abs(spawnAreaSize.y) * 0.5f;
+        float minX = Mathf.Min(localXBounds.x, localXBounds.y);
+        float maxX = Mathf.Max(localXBounds.x, localXBounds.y);
         Vector3 position = transform.position + new Vector3(
-            Random.Range(-halfWidth, halfWidth),
+            Random.Range(minX, maxX),
             0f,
-            Random.Range(-halfDepth, halfDepth));
+            0f);
 
         spawnedObjects.Add(Instantiate(prefab, position, prefab.transform.rotation));
     }
