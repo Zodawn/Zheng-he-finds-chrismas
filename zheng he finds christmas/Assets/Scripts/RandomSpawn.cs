@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class RandomSpawn : MonoBehaviour
 {
@@ -21,7 +22,9 @@ public class RandomSpawn : MonoBehaviour
     private void Update()
     {
         spawnedObjects.RemoveAll(item => item == null);
-        if (Input.GetKeyDown(KeyCode.Space) && spawnedObjects.Count < MaxInstances)
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame &&
+            spawnedObjects.Count < MaxInstances)
         {
             SpawnPrefab();
         }
